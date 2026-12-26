@@ -117,6 +117,7 @@ export async function runDailyChallengeTask() {
     const response = await sendGET<{
         id: number,
         name: string,
+        description: string | null,
         host: {
             id: number,
             avatar_url: string,
@@ -170,11 +171,11 @@ export async function runDailyChallengeTask() {
                     type: "mrkdwn",
                     text: `<https://osu.ppy.sh/beatmapsets/${item.beatmap.beatmapset_id
                         }#osu/${item.beatmap.id
-                        }|${item.beatmap.beatmapset.title
-                        } - ${item.beatmap.beatmapset.artist
+                        }|${item.beatmap.beatmapset.artist
+                        } - ${item.beatmap.beatmapset.title
                         } (${item.beatmap.difficulty_rating.toFixed(2)
                         }\*)>
-                    
+${dailyChallenge.description ? `_${dailyChallenge.description}_\n` : ''}
 *Ruleset:* ${ruleset}
 *Required mods:* ${item.required_mods.length === 0 ? "None" : item.required_mods.map((mod: any) =>
                             // @ts-ignore I HATE THIS
